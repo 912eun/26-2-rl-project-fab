@@ -10,3 +10,4 @@ stable-baselines3>=2.8,<3.0
 sb3-contrib>=2.8,<3.0
 scipy>=1.11
 scikit-learn>=1.3  # experiments/check_state.py에서만 씀
+matplotlib>=3.8  # experiments/plot_*.py(보고서 그림)에서만 씀
