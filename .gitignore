@@ -43,4 +43,6 @@ __pycache__/
 !/results/rl_ppo/ppo_*_e[0-9]*_s*.pt
 !/results/rl_ppo/result_*_e[0-9]*_s*.json
 !/results/eval/
+# 보고서용 그림과 그 값 (다시 만드는 방법은 results/figures/README.md)
+!/results/figures/
 /results/**/*_last.pt
