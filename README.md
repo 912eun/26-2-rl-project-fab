@@ -9,6 +9,8 @@
 
 [실험 설계](https://github.com/912eun/26-2-rl-project-fab/blob/main/docs/EXPERIMENT_PLAN.md) · [실험 결과·한계](https://github.com/912eun/26-2-rl-project-fab/blob/main/docs/STATUS.md) · [공정 인터랙티브 설명](https://claude.ai/artifact/8D2UrQMXGViHDASqqgaEtV) · [PPO 2 실행 안내](docs/PPO2_RUN.md)
 
+**최종 보고서:** [PPTX](docs/report/final_report.pptx) · [PDF 미리보기](docs/report/final_report.pdf) (사이버캠퍼스 제출본과 같은 판본입니다)
+
 저장된 모델로 결과만 빠르게 확인하려면 [학습 없이 결과 확인하기](#학습-없이-결과-확인하기), 모델 파일은 [학습된 모델](#학습된-모델)을 보시면 됩니다.
 
 ## 01. 문제
@@ -79,7 +81,7 @@ $$
 
 처음부터 직접 구현한 PPO(`experiments/ppo_implant.py`)도 저장소에 남겨 두었습니다. 최종 결과는 위의 SB3 기반 판으로 냈습니다.
 
-기준선 `cov`는 가스별 대기량 ÷ 해당 가스 담당 장비 수를 이용한 압력 규칙입니다. 단순 즉시 교체 규칙뿐 아니라 이 강한 기준선과 비교했습니다.
+기준선 `cov`는 가스별 압력 = 대기 lot 수 ÷ (해당 가스 담당 장비 수 + 1)을 이용한 규칙입니다. 단순 즉시 교체 규칙뿐 아니라 이 강한 기준선과 비교했습니다.
 
 ## 03. 실험 결과
 
