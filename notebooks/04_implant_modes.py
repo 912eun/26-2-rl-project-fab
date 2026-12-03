@@ -4,6 +4,11 @@ A nosetup  : 가스 무시            → results/implant_setup/SMT2020_HVLM_fif
 B lssu     : 기본(가스 맞는 lot 먼저) → EDA 03의 results/batch_strat/SMT2020_HVLM_fifo_Demand_730d_s1 재사용
 C dedicated: 장비마다 가스 고정     → results/implant_setup/SMT2020_HVLM_fifo_dedicated_Demand_730d_s1
 통계는 2년째 투입 lot 기준(1년 뒤 리셋). 출력: results/eda04_implant_modes.csv
+
+입력 실행 결과는 저장소에 없으므로 먼저 만들어야 한다 (setup_simulator.sh로 시뮬레이터를 받은 뒤).
+- A, C: experiments/run_implant_setup.py --mode nosetup / dedicated --days 730 --seed 1
+  (dedicated는 notebooks/02_setup_load.py의 결과 CSV도 필요)
+- B: develop 브랜치의 experiments/run_batch_strategies.py --dataset SMT2020_HVLM --dispatcher fifo --strategy Demand --days 730 --seed 1
 """
 import json
 from pathlib import Path

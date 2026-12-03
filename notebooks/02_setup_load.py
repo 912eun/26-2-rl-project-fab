@@ -9,6 +9,8 @@
 # 마지막으로 FIFO 실행(시드 0, 180일)에서 실제 셋업 시간 비율을 확인한다.
 #
 # 실행: `python notebooks/02_setup_load.py` → results/eda02_*.csv
+# 입력은 저장소에 없다: data/raw/<모델>/ 의 SMT2020 원본 파일과
+# data/processed/pyscfabsim_fifo_runs/ 의 FIFO 180일 실행 결과(json). 결과 CSV도 저장소에 없다.
 
 # %%
 import json

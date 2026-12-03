@@ -10,7 +10,7 @@
           results/eda06_fb/tune.json): 128 = (5, 120분), 132 = (3, 240분), 91 = (7, 240분).
           팀원 실험의 압력 규칙(Q=3, Tmax=2시간)은 --q 3 --tmax 120 으로 재현.
 
-평가: 기록 시드 2·3 × 고장 시드 1·2, 240일(앞 60일 버림). RL 시험(experiments/rl_common.py TEST)과 같은 조건.
+평가: 기록 시드 2·3 × 고장 시드 1~5, 240일(앞 60일 버림). RL 시험(experiments/rl_common.py TEST)과 같은 조건.
 지표: lot당 지연 D = 대기 + 그 lot이 일으킨 교체 시간(시간), hot lot 지연, 교체 시간 비율, 하루 교체 수.
 
 실행 예:
@@ -51,7 +51,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--rules", nargs="+", default=["lssu", "hold30", "cov"])
     p.add_argument("--records", nargs="+", type=int, default=[2, 3], help="도착 기록 시드 (1은 튜닝·학습용)")
-    p.add_argument("--sims", nargs="+", type=int, default=[1, 2], help="고장 난수 시드")
+    p.add_argument("--sims", nargs="+", type=int, default=[1, 2, 3, 4, 5], help="고장 난수 시드")
     p.add_argument("--q", type=float, default=None, help="cov의 Q를 모든 장비군에 이 값으로")
     p.add_argument("--tmax", type=float, default=None, help="cov의 Tmax(분)를 모든 장비군에 이 값으로")
     p.add_argument("--workers", type=int, default=8)

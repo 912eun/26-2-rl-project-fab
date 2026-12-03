@@ -39,8 +39,9 @@ def main():
     p.add_argument("--tag", default="", help="같은 모델을 다른 방식으로 평가할 때 결과 이름에 붙일 표시 (예: PPO argmax 평가 _argmax). 시드 번호 앞에 붙는다")
     a = p.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    paths = sorted(x for x in glob.glob(str(ROOT / a.models)) + glob.glob(a.models) if not x.endswith("_last.pt"))
-    paths = sorted(set(paths))
+    # 저장소 루트에서 실행하면 두 glob이 같은 파일을 절대·상대 경로로 돌려주므로 절대 경로로 바꿔 중복을 없앤다
+    found = glob.glob(str(ROOT / a.models)) + glob.glob(a.models)
+    paths = sorted({str(Path(x).resolve()) for x in found if not x.endswith("_last.pt")})
     with ProcessPoolExecutor(a.workers) as ex:
         rules_path = OUT / "rules.json"
         rules = json.loads(rules_path.read_text()) if rules_path.exists() else {}
@@ -58,7 +59,7 @@ def main():
                 m = re.match(r"(.*)(_s\d+)$", stem)
                 stem = f"{m.group(1)}{a.tag}{m.group(2)}" if m else stem + a.tag
             out = OUT / f"{a.kind}_{stem}.json"
-            out.write_text(json.dumps(dict(kind=a.kind, model=str(Path(path).relative_to(ROOT)) if str(path).startswith(str(ROOT)) else path,
+            out.write_text(json.dumps(dict(kind=a.kind, model=Path(path).relative_to(ROOT).as_posix() if Path(path).is_relative_to(ROOT) else path,
                                            use_upstream=use_up, stoch=a.stoch, wait_min=a.wait_min, scenarios=res)))
             print("저장", out.name, flush=True)
 
