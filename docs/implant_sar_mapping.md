@@ -203,7 +203,7 @@ implant 공정에는 시간 제약(CQT)이 없다(route `STEP_CQT` 비어 있음
 - 시드: 학습 시드 3~5개, 시험은 학습에 안 쓴 도착 기록(시드 2, 3)과 고장 시드. 주 단위 짝 차이로 신뢰구간을 낸다.
 - 공장 검증: 학습한 정책을 SMT2020 공장 전체에 넣고 CT, 납기, implant 대기를 lssu·cov와 비교한다.
 
-구현: `experiments/ppo_implant.py` (직접 구현한 PPO), `src/implant_gym.py` (환경). `experiments/train_implant_ppo.py`는 SB3 참고용이다.
+구현: `experiments/ppo_implant.py` (직접 구현한 PPO), `src/implant_gym.py` (환경). SB3 MaskablePPO 판은 `experiments/ppo_sb3.py`이다.
 
 ## 비교군(규칙 기반)
 
@@ -234,7 +234,7 @@ implant 공정에는 시간 제약(CQT)이 없다(route `STEP_CQT` 비어 있음
 
 규칙 순위는 9개 조합 모두 같고, 변화 크기 차이는 2%p 이하다. 작은 환경에서 좋아진 만큼 공장 implant 대기도 좋아진다는 근거다.
 주의: 공장 교체 시간 비율은 1년 차 리셋 뒤 값을 2년으로 나눠 절반으로 나왔으므로 이 표에서 뺐다. 대기 절대값은 132만 +5~9%로 계속 조금 높다.
-스크립트: `experiments/check_replay_fidelity.py` (프로젝트 폴더에서 실행).
+스크립트: `calibration/check_fidelity.py` (프로젝트 폴더에서 실행).
 
 ## 아직 비어 있는 것
 

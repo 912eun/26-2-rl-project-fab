@@ -1,6 +1,6 @@
 """evaluate.py 결과로 보고서용 표를 만든다 (docs/EXPERIMENT_PLAN.md의 평가 규칙).
 
-1. 조건(파일 이름에서 시드 번호를 뺀 것, 예: dqn_noup_v4)마다, 장비군마다
+1. 조건(파일 이름에서 시드 번호를 뺀 것, 예: dqn_up_e3)마다, 장비군마다
    - D = lot당 (대기 + 교체), 정책 평균 D ÷ cov 평균 D − 1 (평균끼리의 비율)
    - 시드별 짝 차이: 같은 시나리오(기록 시드 × 고장 시드)의 (정책 D − cov D)를 시나리오 평균 → 시드당 1개
      → 시드들로 t 95% 구간, cov 평균 대비 %로 표시
@@ -10,7 +10,7 @@
 3. --selected 파일: 고른 정책 1개의 주간 짝 차이 (정책 − cov), 4주 블록 부트스트랩 95% 구간
 
 예: python3 experiments/analyze.py
-    python3 experiments/analyze.py --compare dqn_dqn_noup_v4 dqn_dqn_up_v4 --selected dqn_dqn_noup_v4_s0
+    python3 experiments/analyze.py --compare dqn_dqn_up_e1w40 dqn_dqn_noup_e5 --selected dqn_dqn_up_e3_s11
 """
 import argparse
 import json

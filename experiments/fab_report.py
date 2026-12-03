@@ -4,7 +4,7 @@
 주 지표: implant 장비군별 대기(lot당, 장비 앞 대기). 보조: implant X-factor, 공장 일반 lot 평균 CT, 납기 준수, 2년째 처리량.
 비교: cov(covfb)와 같은 공장 시드끼리 짝지은 차이. 시드 3개라 방향만 본다.
 
-예: python3 experiments/fab_report.py --runs lssu covfb rl_dqn_noup_v4_s0
+예: python3 experiments/fab_report.py --runs lssu covfb rl_dqn_up_e3_s11
 """
 import argparse
 import json

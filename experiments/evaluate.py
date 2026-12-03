@@ -4,8 +4,8 @@
 정책 결과는 results/eval/<종류>_<파일 이름>.json. 분석은 experiments/analyze.py.
 
 예:
-    python3 experiments/evaluate.py --kind dqn --models "results/rl_dqn/dqn_*_v4_s?.pt"
-    python3 experiments/evaluate.py --kind ppo --stoch --models "results/rl_ppo/ppo_*_v4_s?.pt"
+    python3 experiments/evaluate.py --kind dqn --wait_min 40 --models "results/rl_dqn/dqn_up_e3_s1?.pt"
+    python3 experiments/evaluate.py --kind ppo --stoch --wait_min 40 --models "results/rl_ppo/ppo_up_lt_e3_s1?.pt"
     python3 experiments/evaluate.py --kind dqn --wait_min 10 --models "results/rl_dqn/dqn_*_w10_s?.pt"
 앞 공정 정보 사용 여부는 파일 이름에 noup이 있으면 끈다.
 """
