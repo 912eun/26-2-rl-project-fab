@@ -9,9 +9,7 @@
 
 [실험 설계](https://github.com/912eun/26-2-rl-project-fab/blob/main/docs/EXPERIMENT_PLAN.md) · [실험 결과·한계](https://github.com/912eun/26-2-rl-project-fab/blob/main/docs/STATUS.md) · [공정 인터랙티브 설명](https://claude.ai/artifact/8D2UrQMXGViHDASqqgaEtV) · [PPO 2 실행 안내](docs/PPO2_RUN.md)
 
-저장된 모델로 결과만 빠르게 확인하려면 [학습 없이 결과 확인하기](#학습-없이-결과-확인하기), 모델 파일은 [학습된 모델](#학습된-모델)을 보세요.
-
-[공장 풀가동!](https://github.com/912eun/insicon-ai-mcs)의 AMR 운반·충전 제어에 이어, 장비의 가스 교체 시점과 결정 간격이 불규칙한 환경의 학습을 다룬 후속 프로젝트입니다.
+저장된 모델로 결과만 빠르게 확인하려면 [학습 없이 결과 확인하기](#학습-없이-결과-확인하기), 모델 파일은 [학습된 모델](#학습된-모델)을 보시면 됩니다.
 
 ## 01. 문제
 
@@ -109,7 +107,7 @@ $$
 | 구성 요소 제거 (E5) | 앞 공정 없음 0.832 · n-step 없음 0.819 · 탐색 기준점 없음 0.784 | 앞 공정 없음 0.912 · 처음 교체율 제거 0.877 | 범위가 겹쳐 우열은 주장하지 않음 |
 | PPO 갱신 크기 (사후 탐색) | 학습률 3e-4: 0.788 (기본 1e-4: 0.801) | 학습률 1e-3: 0.835 · epoch 10: 0.838 · 학습률 3e-3: 0.855 (기본 3e-4: 0.875) | 주 알고리즘은 그대로 DQN. PPO는 키워도 DQN에 못 미치고, 더 키우면(3e-3) 오히려 나빠짐 |
 
-시드가 3개인 비교는 평균과 범위만 보고하며 우열을 통계적으로 주장하지 않습니다. 실험 번호는 [실험 설계](https://github.com/912eun/26-2-rl-project-fab/blob/main/docs/EXPERIMENT_PLAN.md)를, 판정 기준과 시험 결과는 [진행 기록](https://github.com/912eun/26-2-rl-project-fab/blob/main/docs/STATUS.md)을 보세요.
+시드가 3개인 비교는 평균과 범위만 보고하며 우열을 통계적으로 주장하지 않습니다. 실험 번호는 [실험 설계](https://github.com/912eun/26-2-rl-project-fab/blob/main/docs/EXPERIMENT_PLAN.md)를, 판정 기준과 시험 결과는 [진행 기록](https://github.com/912eun/26-2-rl-project-fab/blob/main/docs/STATUS.md)을 보시면 됩니다.
 
 ### 전체 공장 검증
 
@@ -152,7 +150,7 @@ python3 baselines/run_baselines.py
 python3 calibration/check_fidelity.py
 ```
 
-Linux·macOS 기준 명령입니다. Windows에서는 WSL(Ubuntu)에서 실행했습니다. Windows 파이썬에서 직접 실행하면 한글 출력 때문에 `UnicodeEncodeError`가 나므로 `PYTHONUTF8=1`을 설정해야 합니다. `run_fab_final.sh` 등 일부 스크립트는 macOS 전용 `caffeinate -i`(잠자기 방지)를 쓰므로, 다른 환경에서는 그 부분을 지우고 실행합니다.
+Linux·macOS 기준 명령입니다. Windows에서는 WSL(Ubuntu)에서 실행했습니다. Windows 파이썬에서 직접 실행하면 한글 출력 때문에 `UnicodeEncodeError`가 나므로 `PYTHONUTF8=1`을 설정해야 합니다. `run_fab_final.sh`, `run_ppo1_*.sh` 등 일부 스크립트는 macOS 전용 `caffeinate -i`(잠자기 방지)를 쓰므로, 다른 환경에서는 그 부분을 지우고 실행합니다. `run_ppo1_*.sh`는 저장소 루트의 `.venv` 가상환경을 사용합니다.
 
 ### 학습 없이 결과 확인하기
 
@@ -225,7 +223,8 @@ PATTERN=_e3 ALGS="dqn ppo" WAIT_MIN=40 SCOPE=both \
 | `calibration/` | 공장과 재생 환경의 재현성 비교 |
 | `experiments/dqn_implant.py`, `ppo_sb3.py` | Double DQN·MaskablePPO |
 | `experiments/pick_policy.py`, `run_fab_final.sh` | 검증 정책 선택·공장 검증 |
-| `experiments/run_*.sh` | 실험 실행 스크립트(기다리기 길이, DQN 단계별, PPO 갱신 크기 탐색, 공장 검증) |
+| `experiments/run_*.sh` | 실험 실행 스크립트(기다리기 길이, DQN·PPO 단계별, PPO 갱신 크기 탐색, 공장 검증) |
+| `experiments/run_ppo2.py` | PPO 단계별 학습·시험 평가 실행기 ([실행 안내](docs/PPO2_RUN.md)) |
 | `results/figures/`, `experiments/plot_*.py` | 보고서 그림과 이를 만드는 스크립트 ([설명](results/figures/README.md)) |
 | `docs/` | 실험 계획·공정 설명·결과 기록 |
 
