@@ -7,6 +7,7 @@ python3 experiments/plot_results.py    # e3_*, e6_*
 python3 experiments/plot_ppo_diag.py   # ppo_diag
 python3 experiments/plot_dqn.py        # dqn_*, e1_curves (약 20초)
 python3 experiments/plot_env.py        # env_* (보정 재계산으로 몇 분)
+python3 experiments/plot_ppo.py        # setup_*, e1_wait_length, ppo_hparams, e3_curves (170 dpi)
 ```
 
 Windows에서는 한글 출력 때문에 `PYTHONUTF8=1`을 먼저 설정한다. `plot_dqn.py`·`plot_env.py`의 그림 크기는 슬라이드에 넣는 크기와 같아서, 그림 속 글자 크기가 슬라이드 글자 크기와 맞는다.
@@ -26,5 +27,10 @@ Windows에서는 한글 출력 때문에 `PYTHONUTF8=1`을 먼저 설정한다. 
 | `env_arrivals.png` | Implant_128에 100일째 6시간 동안 도착한 lot(가스별 색) | `data/records/HVLM_lssu_240d_s1/events_v2.csv.gz` |
 | `env_calib.png` | 공장과 재생 환경 비교: 평균 대기, 규칙을 바꿨을 때의 대기 변화(lssu 대비) | `data/records/`, `data/fab_reference/` (`calibration/diagnose.py`, `check_fidelity.py`와 같은 계산) |
 | `env_values.json` | `env_*.png`에 쓴 값 | 위와 같음 |
+| `setup_data_split.png` | 데이터 분할: 학습(기록 시드 1) / 검증(시드 7) / 시험(시드 2·3 × 고장 1~5) / 공장 검증(공장 시드 4~6) | 구성도 (데이터 안 읽음) |
+| `setup_pipeline.png` | 실험 순서 E1 → E4 ① → E1b ② → E4·E5 ③ → E3 ④ → E6 | 구성도 (데이터 안 읽음) |
+| `e1_wait_length.png` | E1 기다리기 길이별 검증 점수(학습 중 최고값), DQN·PPO 시드 0~4 점, ◆ 평균, 굵은 ◆ = 40분 | `results/rl_{dqn,ppo}/result_*_e1{ev,w5,w10,w20,w40,w80}_s*.json` |
+| `ppo_hparams.png` | PPO 설정 비교(학습률 일정, γ, 엔트로피, 구성 요소 제거). 위 = 검증 점수(학습률 A·B는 `judge.py`의 `:es`), 아래 = 시험 cov 대비(%) | `results/rl_ppo/result_*_{e1w40,e4lr*,e1bg*,e4e*,e5*}_s*.json`, `results/eval/` |
+| `e3_curves.png` | E3 검증 점수 학습 곡선, PPO·DQN 시드 10~19. 점 = 시드별 최고 시점(시험에 쓴 모델) | `results/rl_{ppo,dqn}/result_*_e3_s*.json` |
 
 색: DQN 파랑, PPO 주황, cov 회색 (모든 그림 같음).
