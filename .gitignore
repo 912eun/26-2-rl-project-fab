@@ -27,20 +27,18 @@ __pycache__/
 
 # experiments, notebooks: 실험·EDA 스크립트 모두 (재현용. 지난 판도 보고서가 참조하므로 남긴다)
 
-# results: 최종(v4) 모델과 결과 요약만
+# results: 실험 안내서 태그(_e<번호>) 모델과 결과만
 /results/*
 !/results/rl_dqn/
 !/results/rl_ppo/
 /results/rl_dqn/*
 /results/rl_ppo/*
-!/results/rl_dqn/dqn_*_v4_s*.pt
-!/results/rl_dqn/result_*_v4_s*.json
-!/results/rl_ppo/ppo_*_v4_s*.pt
-!/results/rl_ppo/result_*_v4_s*.json
 # 실험 안내서(docs/EXPERIMENT_PLAN.md) 태그 _e<번호>... 의 모델과 결과, 시험 평가 결과
 !/results/rl_dqn/dqn_*_e[0-9]*_s*.pt
 !/results/rl_dqn/result_*_e[0-9]*_s*.json
 !/results/rl_ppo/ppo_*_e[0-9]*_s*.pt
 !/results/rl_ppo/result_*_e[0-9]*_s*.json
 !/results/eval/
+# 보고서용 그림과 그 값 (다시 만드는 방법은 results/figures/README.md)
+!/results/figures/
 /results/**/*_last.pt

@@ -1035,14 +1035,14 @@ a { color: var(--accent); }
       <tr><td><code>src/implant_state.py</code></td><td>두 환경이 함께 쓰는 상태 계산과 입력 변환</td></tr>
       <tr><td><code>src/implant_env.py</code></td><td>작은 환경. 오늘 앞 공정 lot 수 계산 추가 (기존 결과 동일 확인)</td></tr>
       <tr><td><code>src/implant_gym.py</code></td><td>gymnasium 감싸기, 마스킹, 시간 기준 할인용 정보, 구간 끝 truncated</td></tr>
-      <tr><td><code>experiments/ppo_implant.py</code></td><td>직접 구현한 PPO. <code>--wait_init</code>, <code>--ent_end</code>, <code>--eval_sample</code> (이전 판 <code>ppo_implant_v1.py</code>)</td></tr>
+      <tr><td><code>experiments/ppo_implant.py</code></td><td>직접 구현한 PPO. <code>--wait_init</code>, <code>--ent_end</code>, <code>--eval_sample</code></td></tr>
       <tr><td><code>experiments/dqn_implant.py</code></td><td>직접 구현한 Double DQN. <code>--explore_switch</code>, <code>--nstep_h</code>(시간 기준 다단계 목표)</td></tr>
       <tr><td><code>experiments/rl_common.py</code></td><td>망, 검증(체크포인트 고르기), 시험, 확률/argmax 행동</td></tr>
-      <tr><td><code>experiments/run_rl_v4.sh</code></td><td>최종 설정으로 PPO·DQN 각 10개</td></tr>
+      <tr><td><code>experiments/run_dqn_e3.sh</code></td><td>최종 설정 DQN 시드 10~19 (PPO 명령은 <code>docs/EXPERIMENT_PLAN.md</code>)</td></tr>
       <tr><td><code>experiments/run_implant_setup.py</code></td><td>공장 실행. <code>--log_state</code>, <code>--log_prev</code>, <code>--mode rl</code>, <code>--cov_fb</code></td></tr>
       <tr><td><code>experiments/run_fab_final.sh</code>, <code>pick_policy.py</code></td><td>공장 최종 검증(시드 4~6), 검증 점수로 정책 고르기</td></tr>
-      <tr><td><code>experiments/check_state.py</code>, <code>check_replay_fidelity.py</code></td><td>재현 지표 ②③, 빠진 정보 점검</td></tr>
-      <tr><td><code>results/rl_ppo/</code>, <code>results/rl_dqn/</code></td><td>학습 로그, 모델, 시험 결과 (<code>result_*_v4_s*.json</code>이 최종)</td></tr>
+      <tr><td><code>experiments/check_state.py</code>, <code>calibration/check_fidelity.py</code></td><td>재현 지표 ②③, 빠진 정보 점검</td></tr>
+      <tr><td><code>results/rl_ppo/</code>, <code>results/rl_dqn/</code></td><td>학습 로그, 모델, 시험 결과 (<code>result_*_e3_s*.json</code>이 최종)</td></tr>
     </tbody>
   </table></div>
 </section>
