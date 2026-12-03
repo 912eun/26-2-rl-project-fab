@@ -42,7 +42,10 @@ OUT = ROOT / "results" / "rl_ppo"
 
 
 class TimeGAEBuffer(MaskableRolloutBuffer):
-    """GAE를 흐른 시간 기준 할인으로: δ_t = r_t + γ_h^Δt V(s_{t+1}) − V(s_t), A_t = δ_t + γ_h^Δt λ_h^Δt A_{t+1}."""
+    """GAE를 흐른 시간 기준 할인으로: δ_t = r_t + γ_h^Δt V(s_{t+1}) − V(s_t), A_t = δ_t + γ_h^Δt λ_h^Δt A_{t+1}.
+
+    compute_returns_and_advantage는 Stable-Baselines3(MIT) RolloutBuffer의 같은 메서드를 바탕으로,
+    고정 γ, λ를 흐른 시간 기준 값으로 바꾼 것이다."""
     gamma_h, lam_h = 0.9, 0.95
 
     def reset(self):

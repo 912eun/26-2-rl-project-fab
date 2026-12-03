@@ -75,7 +75,7 @@ $$
 |---|---|---|
 | 환경 | 도착 기록을 재생하는 이산 사건 시뮬레이션(`src/implant_env.py`), gymnasium 환경(`implant_gym.py`), 상태·행동·보상(`implant_gym.py`, `implant_state.py`) | gymnasium 인터페이스, greenlet(결정 시점마다 시뮬레이션을 멈추는 데 사용) |
 | DQN | Double DQN 전체: replay buffer, 시간 기준 n-step 목표, target 망, 행동 마스크, 시간 기준 할인·교체 탐색, 검증 체크포인트(`experiments/dqn_implant.py`) | PyTorch(신경망·최적화) |
-| PPO | 시간 기준 GAE 롤아웃 버퍼(`TimeGAEBuffer`), 보상 스케일 래퍼, 처음 교체율 설정, 엔트로피·학습률 감소, 검증 체크포인트(`experiments/ppo_sb3.py`) | Stable-Baselines3 MaskablePPO(정책 갱신·행동 마스킹) |
+| PPO | 시간 기준 GAE 롤아웃 버퍼(`TimeGAEBuffer`, SB3 `RolloutBuffer`의 GAE 계산을 수정), 보상 스케일 래퍼, 처음 교체율 설정, 엔트로피·학습률 감소, 검증 체크포인트(`experiments/ppo_sb3.py`) | Stable-Baselines3 MaskablePPO(정책 갱신·행동 마스킹) |
 
 처음부터 직접 구현한 PPO(`experiments/ppo_implant.py`)도 저장소에 남겨 두었습니다. 최종 결과는 위의 SB3 기반 판으로 냈습니다.
 

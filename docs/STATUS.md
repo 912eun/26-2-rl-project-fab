@@ -9,7 +9,7 @@
 - implant s·a·r 후보와 데이터 컬럼 매핑: `docs/implant_sar_mapping.md`
 - 정리 아티팩트: https://claude.ai/artifact/8D2UrQMXGViHDASqqgaEtV (`docs/implant_rl_design.html`)
 - 상태 29개(앞 공정 lot 수 추가, `prev_times.csv` 기록), 직접 구현 PPO(`experiments/ppo_implant.py`) 첫 실행: lssu는 −36~49%로 이겼고 cov보다는 +4~12% (학습 시드 1개). 다음: A2 행동, DQN 직접 구현, 시드 늘리기, 공장 검증.
-- 과제 조건: 알고리즘 직접 구현 필수(SB3는 참고용만).
+- 구현 방식: PPO는 SB3 라이브러리(sb3-contrib MaskablePPO) 사용, DQN은 직접 구현.
 - 상태 점검(`experiments/check_state.py`): 재생·공장 상태 분포 KS ≤ 0.08, 스케일 변환 추가, 앞 공정 lot 수가 가장 큰 정보 공백(AUC 0.73→0.87, 30분).
 - **2026-11-12 저녁:** PPO 학습 시드 5개(`experiments/run_ppo_seeds.sh`): 평균 cov 대비 +27~58%, 시드별 편차가 커서 첫 실행 +4~12%는 운. 학습 안정화가 먼저. 확산로 팀원 리서치 검토(아티팩트 '확산로 후보 검토'): 숫자는 맞지만 LVHM 기준, 공장 시뮬레이터 CQT 꺼짐(`instance.py:156`), 결정 폭은 최소 배치 vs 1 lot 더. 아티팩트에 장비 내부 애니메이션·한 사이클 애니메이션·데이터 양 절 추가.
 - 재현 지표 추가: 규칙을 바꿨을 때 재생 환경과 공장의 implant 대기 변화가 9개 조합 모두 같은 순위, 차이 2%p 이하 (`experiments/check_replay_fidelity.py`).
