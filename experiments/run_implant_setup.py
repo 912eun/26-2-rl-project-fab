@@ -7,7 +7,7 @@
              가스가 맞는 다른 빈 장비가 있으면 그쪽으로 넘긴다(greedy.find_alternative_machine).
   nosetup    위 두 가지를 끈다. 즉 가스를 보지 않고 FIFO로 고른다. 최소 연속 처리(7 lot)는 SMT2020 필수 규칙이라 유지.
   dedicated  장비마다 가스 하나를 고정한다. lot은 자기 가스 전용 장비의 대기 목록에만 들어간다.
-             대수 배정: EDA 02의 가스별 필요 대수(results/eda02_setup_tools_needed_<dataset>.csv)를 올림한 뒤,
+             대수 배정: EDA 02의 가스별 필요 대수(results/eda02_setup_tools_needed_<dataset>.csv, 저장소에 없음)를 올림한 뒤,
              남는 장비를 (필요량 / 배정 대수)가 가장 큰 가스에 하나씩 더 준다.
              PM 뒤에는 시뮬레이터가 current_setup을 ''로 지우므로 전용이어도 셋업이 0은 아니다.
   longest    lssu와 같되, 가스를 바꿔야 할 때 가장 오래 기다린 lot 대신 대기열이 가장 긴 가스를 고른다.
@@ -49,7 +49,11 @@ COV_FB = {"Implant_128": (5, 120), "Implant_132": (3, 240), "Implant_91": (7, 24
 def allocate(dataset, fam_sizes):
     """가스별 전용 장비 대수. {family: {setup: n}}"""
     need = {}
-    with open(ROOT / "results" / f"eda02_setup_tools_needed_{dataset}.csv") as f:
+    path = ROOT / "results" / f"eda02_setup_tools_needed_{dataset}.csv"
+    if not path.exists():
+        raise SystemExit(f"파일 없음: {path} (--mode dedicated는 notebooks/02_setup_load.py의 결과가 필요하다. "
+                         "저장소에 없으며 그 스크립트 설명 참고)")
+    with open(path) as f:
         for r in csv.DictReader(f):
             if r["STNFAM"] in GAS_FAMS:
                 need.setdefault(r["STNFAM"], {})[r["SETUP"]] = float(r["tools_needed"])
@@ -163,6 +167,7 @@ def main():
                 if not m.waiting_lots and m in instance.usable_machines:
                     instance.usable_machines.remove(m)
 
+        # PySCFabSim-revised의 LotForMachineDispatchManager.free_up_lots를 바탕으로, 전용 장비가 아니면 건너뛰는 조건을 추가
         def free_up_lots(self, lot):
             fam = lot.actual_step.family
             sn = lot.actual_step.setup_needed
